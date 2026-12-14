@@ -1,0 +1,20 @@
+node_modules/
+dist/
+
+# build output and keys
+release/
+target/
+build/
+out/
+publish/
+staging/
+third_party/
+bin/
+obj/
+.gradle/
+keys/
+*.keystore
+local.properties
+__pycache__/
+.venv/
+TestResults/

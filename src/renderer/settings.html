@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https://coin-images.coingecko.com https://assets.coingecko.com">
+  <title>Crypto Pulse settings</title>
+  <link rel="stylesheet" href="../../node_modules/@fontsource-variable/inter/index.css">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <main>
+    <section>
+      <div class="heading">
+        <h2>Coins</h2>
+        <span id="coin-count" class="hint"></span>
+      </div>
+      <label class="sr-only" for="search">Search for a coin to add</label>
+      <input id="search" type="search" placeholder="Search for a coin to add" autocomplete="off">
+      <ul id="results" class="results" hidden></ul>
+      <p id="search-message" class="hint" hidden></p>
+      <ul id="coin-list" class="coin-list" aria-label="Coins in the bar"></ul>
+      <p class="hint">Drag to reorder, or use the arrows.</p>
+    </section>
+
+    <section>
+      <div class="heading">
+        <h2>Alerts</h2>
+        <button id="alert-test" class="text-button" type="button">Send test alert</button>
+      </div>
+      <form id="alert-form" class="alert-form" novalidate>
+        <label class="field">Coin
+          <select id="alert-coin"></select>
+        </label>
+        <label class="field">When
+          <select id="alert-type">
+            <option value="above">Goes above</option>
+            <option value="below">Goes below</option>
+            <option value="move">24h move ±</option>
+          </select>
+        </label>
+        <label class="field"><span id="alert-value-label">Price</span>
+          <input id="alert-value" type="number" min="0" step="any" inputmode="decimal">
+        </label>
+        <button class="add-button" type="submit">Add</button>
+      </form>
+      <p id="alert-hint" class="hint"></p>
+      <p id="alert-error" class="error" role="alert" hidden></p>
+      <ul id="alert-list" class="alert-list" aria-label="Your alerts"></ul>
+    </section>
+
+    <section>
+      <h2>Bar</h2>
+      <label class="field">Monitor
+        <select id="display"></select>
+      </label>
+      <label class="field">Height <output id="barHeight-value"></output>
+        <input id="barHeight" type="range" min="40" max="96" step="4">
+      </label>
+      <label class="field">Opacity <output id="opacity-value"></output>
+        <input id="opacity" type="range" min="0.3" max="1" step="0.01">
+      </label>
+      <label class="check"><input id="reserveSpace" type="checkbox"> Keep windows out from under the bar</label>
+      <label class="check"><input id="pinned" type="checkbox"> Always on top</label>
+      <label class="check"><input id="ghost" type="checkbox"> Ghost mode (click-through)</label>
+      <label class="check"><input id="startWithWindows" type="checkbox"> Start with Windows</label>
+    </section>
+
+    <section>
+      <h2>Prices</h2>
+      <label class="field">Currency
+        <select id="currency"></select>
+      </label>
+      <label class="field">Refresh every
+        <select id="pollSeconds"></select>
+      </label>
+      <p id="poll-warning" class="warning" hidden>CoinGecko's free tier allows about 10 to 50 requests a minute, so fast refresh rates can cause gaps. The bar keeps the last prices and retries.</p>
+    </section>
+  </main>
+
+  <template id="coin-row">
+    <li class="coin-row" draggable="true">
+      <img class="logo" alt="">
+      <span class="names"><span class="symbol"></span> <span class="name hint"></span></span>
+      <button class="move-up" type="button" aria-label="Move up">↑</button>
+      <button class="move-down" type="button" aria-label="Move down">↓</button>
+      <button class="remove" type="button" aria-label="Remove">✕</button>
+    </li>
+  </template>
+
+  <script type="module" src="settings.mjs"></script>
+</body>
+</html>

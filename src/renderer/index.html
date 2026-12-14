@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https://coin-images.coingecko.com https://assets.coingecko.com">
+  <title>Crypto Pulse</title>
+  <link rel="stylesheet" href="../../node_modules/@fontsource-variable/inter/index.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="bar">
+    <section id="coins" class="coins" aria-label="Coin prices"></section>
+    <p id="message" class="message">Loading prices…</p>
+
+    <div id="controls" class="controls">
+      <div id="status" class="status" data-status="loading">
+        <span class="status-dot"></span>
+      </div>
+      <button id="pin" class="icon-button" type="button" title="Always on top" aria-label="Always on top" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5M9 3h6M10 3v7l-3 4v3h10v-3l-3-4V3"/></svg>
+      </button>
+      <button id="ghost" class="icon-button" type="button" title="Ghost mode: clicks pass through the bar, except these buttons" aria-label="Ghost mode" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      </button>
+      <button id="refresh" class="icon-button" type="button" title="Refresh now" aria-label="Refresh now">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg>
+      </button>
+      <button id="settings" class="icon-button" type="button" title="Settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
+      </button>
+      <button id="hide" class="icon-button" type="button" title="Minimize to tray" aria-label="Minimize to tray">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+      </button>
+    </div>
+  </main>
+
+  <template id="coin-template">
+    <article class="coin">
+      <img class="coin-logo" alt="">
+      <span class="coin-price"></span>
+      <span class="coin-symbol"></span>
+    </article>
+  </template>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

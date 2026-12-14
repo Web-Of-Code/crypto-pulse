@@ -1,0 +1,10 @@
+{
+  "name": "Crypto Pulse",
+  "tagline": "A live price bar on the desktop. Market data only.",
+  "platform": "Windows",
+  "stack": "Electron, JavaScript",
+  "licence": "MIT",
+  "beta": false,
+  "group": null,
+  "site": "https://github.com/Web-Of-Code"
+}

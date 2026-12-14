@@ -1,0 +1,162 @@
+:root {
+  --text: #f2f3f5;
+  --text-muted: #8d9199;
+  --green: #6fd35f;
+  --red: #fb8f97;
+  --accent: #4db6f0;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  color: var(--text);
+  font-family: 'Inter Variable', 'Segoe UI', sans-serif;
+  user-select: none;
+}
+
+.bar {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 6px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  background:
+    radial-gradient(420px 120px at 82% 120%, rgba(150, 38, 72, 0.3), transparent 70%),
+    rgba(20, 20, 24, var(--bar-opacity, 0.94));
+}
+
+/* Equal-width columns, so coins stay evenly spaced however many there are. */
+.coins {
+  container-type: inline-size;
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--coin-count, 1), minmax(0, 1fr));
+}
+
+.coins:empty { display: none; }
+
+.coin > * { min-width: 0; }
+
+/* Sizes scale with the column so every coin fits on narrower monitors. */
+.coin {
+  --column: calc(100cqw / var(--coin-count, 1));
+  min-width: 0;
+  padding: 0 4px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'logo price'
+    'logo symbol';
+  align-items: center;
+  column-gap: 6px;
+  row-gap: 1px;
+}
+
+.coin-logo {
+  grid-area: logo;
+  --logo-size: clamp(22px, calc(var(--column) * 0.2), max(28px, calc(var(--bar-height, 48px) * 0.55)));
+  width: var(--logo-size);
+  height: var(--logo-size);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.coin-symbol {
+  grid-area: symbol;
+  overflow: hidden;
+  color: #a3a7af;
+  font-size: clamp(10px, calc(var(--column) * 0.09), max(11.5px, calc(var(--bar-height, 48px) * 0.2)));
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.coin-price {
+  grid-area: price;
+  font-size: clamp(11px, calc(var(--column) * 0.112), max(15px, calc(var(--bar-height, 48px) * 0.3)));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: color 0.25s;
+}
+
+.coin-price.up { color: var(--green); }
+.coin-price.down { color: var(--red); }
+
+.message {
+  flex: 1;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.message[hidden] { display: none; }
+
+.controls {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  margin-right: 4px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.status[data-status='retrying'] .status-dot { background: #f0b44d; }
+.status[data-status='loading'] .status-dot { background: var(--accent); }
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #d7d9dd;
+  cursor: pointer;
+}
+
+.icon-button:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.icon-button[aria-pressed='true'] { background: rgba(77, 182, 240, 0.2); color: var(--accent); }
+
+/* Ghost mode: the see-through look signals that clicks pass through. */
+.ghost .bar { background: rgba(20, 20, 24, calc(var(--bar-opacity, 0.94) * 0.66)); border-color: rgba(77, 182, 240, 0.35); }
+.icon-button:focus-visible { outline: 2px solid var(--accent); }
+
+.icon-button svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-button.spinning svg { animation: spin 0.8s linear infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-button.spinning svg { animation: none; }
+  .coin-price { transition: none; }
+}

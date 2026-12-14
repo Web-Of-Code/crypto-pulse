@@ -1,0 +1,183 @@
+:root {
+  --text: #f2f3f5;
+  --text-muted: #a3a7af;
+  --line: rgba(255, 255, 255, 0.11);
+  --surface: rgba(255, 255, 255, 0.06);
+  --accent: #4db6f0;
+  --warning: #f0b44d;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background: #17171b;
+  color: var(--text);
+  font: 14px/1.4 'Inter Variable', 'Segoe UI', sans-serif;
+}
+
+main { padding: 16px; }
+section { margin-bottom: 24px; }
+h2 { margin-bottom: 10px; font-size: 14px; font-weight: 700; }
+ul { padding: 0; list-style: none; }
+[hidden] { display: none !important; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.heading { display: flex; justify-content: space-between; align-items: baseline; }
+.hint { color: var(--text-muted); font-size: 12px; }
+.warning { margin-top: 8px; color: var(--warning); font-size: 12px; }
+
+input[type='search'], select {
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+select option { background: #232329; }
+input[type='range'] { width: 100%; accent-color: var(--accent); }
+input[type='checkbox'] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.field { display: block; margin-bottom: 12px; font-size: 13px; }
+.field select, .field input { margin-top: 4px; }
+.check { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; }
+
+.results {
+  margin-top: 4px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+
+.results button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.results button:hover { background: var(--surface); }
+.results button:disabled { color: var(--text-muted); cursor: default; }
+#search-message { margin-top: 6px; }
+
+.text-button {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.alert-form {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr auto;
+  align-items: end;
+  gap: 8px;
+}
+
+.alert-form .field { margin-bottom: 0; min-width: 0; }
+
+input[type='number'] {
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.add-button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: rgba(77, 182, 240, 0.2);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.add-button:hover { background: rgba(77, 182, 240, 0.32); }
+.error { margin-top: 6px; color: #fb8f97; font-size: 12px; }
+#alert-hint { margin-top: 6px; }
+.alert-list { margin-top: 8px; }
+
+.alert-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.alert-row .names { white-space: normal; }
+
+.alert-row button {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.alert-row button:hover { background: var(--surface); color: var(--text); }
+
+.coin-list { margin: 10px 0 6px; }
+
+.coin-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  cursor: grab;
+}
+
+.coin-row.dragging { opacity: 0.4; }
+.coin-row.drop-target { border-bottom-color: var(--accent); }
+
+.logo { width: 22px; height: 22px; flex: none; border-radius: 50%; background: var(--surface); }
+.names { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.symbol { font-weight: 600; }
+
+.coin-row button {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.coin-row button:hover:not(:disabled) { background: var(--surface); color: var(--text); }
+.coin-row button:disabled { opacity: 0.3; cursor: default; }
